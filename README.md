@@ -8,17 +8,6 @@ I have always been interested in how software and hardware can work together to 
 
 The prototype uses a webcam, a computer, an Arduino, two servomotors, and a 3D-printed mount.
 
-## Camera preview
-
-The preview displays a mirrored webcam feed and works with the Arduino disconnected. From the repository root, run the following commands in your Python environment.
-
-```sh
-python -m pip install opencv-contrib-python==4.13.0.92
-python src/camera_test.py
-```
-
-Press `Q` to close the preview.
-
 ## How it works
 
 In its simplest form, the project works as follows: A camera sees the user's hand. The computer calculates where the hand is and sends the desired angles to a microcontroller. The controller rotates two servos that hold a light source, so the light follows the hand.
