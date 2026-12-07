@@ -1,40 +1,50 @@
+
 #include <Servo.h>
 
 Servo panServo;
 Servo tiltServo;
 
-const int PAN_SERVO_PIN = 9;
-const int TILT_SERVO_PIN = 10;
+const int laserPin = 8;
 
 void setup() {
-    Serial.begin(115200);
-    
-    panServo.attach(PAN_SERVO_PIN);
-    tiltServo.attach(TILT_SERVO_PIN);
+  digitalWrite(laserPin, LOW);
+  pinMode(laserPin, OUTPUT);
 
-    panServo.write(90);
-    tiltServo.write(90);
+  Serial.begin(115200);
+  Serial.setTimeout(5);
+
+  panServo.attach(9);
+  tiltServo.attach(10);
+
+  panServo.write(90);
+  tiltServo.write(90);
 }
 
 void loop() {
-    if (Serial.available() > 0) {
-        String command = Serial.readStringUntil('\n');
+  if (Serial.available() > 0) {
 
-        int commaPosition = command.indexOf(',');
+    String data = Serial.readStringUntil('\n');
+    data.trim();
 
-        if (commaPosition != -1) {
-            int panAngle = command.substring(0, commaPosition).toInt();
-            int tiltAngle = command.substring(commaPosition + 1).toInt();
-
-            panAngle = constrain(panAngle, 0, 180);
-            tiltAngle = constrain(tiltAngle, 0, 180);
-
-            panServo.write(panAngle);
-            tiltServo.write(tiltAngle);
-
-            Serial.print(panAngle);
-            Serial.print(",");
-            Serial.println(tiltAngle);
-        }
+    // Acceptera även formatet P,90,90
+    if (data.startsWith("P,")) {
+      data.remove(0, 2);
     }
+
+    int separator = data.indexOf(',');
+
+    if (separator != -1) {
+      int pan = data.substring(0, separator).toInt();
+      int tilt = data.substring(separator + 1).toInt();
+
+      pan = constrain(pan, 30, 150);
+      tilt = constrain(tilt, 45, 135);
+
+      // Laser alltid av under rörelse
+      digitalWrite(laserPin, HIGH);
+
+      panServo.write(pan);
+      tiltServo.write(tilt);
+    }
+  }
 }
