@@ -1,13 +1,23 @@
+# Vision-guided hand tracker
 
-# vision-guided-hand-tracker
-
-A real-time computer vision system that tracks a human hand using a two-axis pan-tilt mechanism.
+I built this prototype during my engineering studies at Lund University. It combines computer vision with a two-axis mechanism that follows a hand. The moving prototype was demonstrated with a lamp.
 
 ## Project overview
 
-I developed this project during my engineering studies at Lund University. I have always been interested in how software and hardware can work together to create systems that interact with the real world. With this project, I wanted to learn more about computer vision, programming, electronics, and mechanical design by combining them in one working system.
+I have always been interested in how software and hardware can work together to create systems that interact with the real world. With this project, I wanted to learn more about computer vision, programming, electronics, and mechanical design by combining them in one working system.
 
-The result is a mechatronic hand-tracking system built with a camera, a computer, an Arduino, two servomotors, and a 3D-printed construction. The system detects the position of a hand and moves a light source in the same direction. A laser module is also mounted on the construction, while the moving tracking and calibration tests were carried out using a lamp.
+The prototype uses a webcam, a computer, an Arduino, two servomotors, and a 3D-printed mount.
+
+## Camera preview
+
+The preview displays a mirrored webcam feed and works with the Arduino disconnected. From the repository root, run the following commands in your Python environment.
+
+```sh
+python -m pip install opencv-contrib-python==4.13.0.92
+python src/camera_test.py
+```
+
+Press `Q` to close the preview.
 
 ## How it works
 
